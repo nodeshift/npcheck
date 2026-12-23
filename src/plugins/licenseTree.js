@@ -1,5 +1,5 @@
-const path = require('path');
-const util = require('util');
+const path = require('node:path');
+const util = require('node:util');
 const chalk = require('chalk');
 const checker = require('license-checker');
 

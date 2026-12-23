@@ -1,4 +1,4 @@
-const { execSync } = require('child_process');
+const { execSync } = require('node:child_process');
 const Arborist = require('@npmcli/arborist');
 const Report = require('npm-audit-report');
 
