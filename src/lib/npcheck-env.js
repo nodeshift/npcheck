@@ -19,7 +19,7 @@ const createEnvDirectory = (pkg) => {
 const cleanEnvDirectory = () => {
   const envDirectory = path.resolve(process.cwd(), 'npcheck-env');
   if (fs.existsSync(envDirectory)) {
-    fs.rmdirSync(envDirectory, { recursive: true });
+    fs.rmSync(envDirectory, { recursive: true, force: true });
   }
 };
 

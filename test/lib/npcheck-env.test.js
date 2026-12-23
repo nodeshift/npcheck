@@ -33,7 +33,7 @@ it('should create an npcheck-env directory', () => {
 
 it('should clean the npcheck-env directory', () => {
   // mocking necessary modules
-  fs.rmdirSync.mockImplementation(() => {});
+  fs.rmSync.mockImplementation(() => {});
   fs.existsSync.mockImplementation(() => true);
 
   const envPath = path.resolve(process.cwd(), 'npcheck-env');
@@ -41,13 +41,16 @@ it('should clean the npcheck-env directory', () => {
 
   expect(fs.existsSync).toHaveBeenCalled();
   expect(fs.existsSync).toHaveBeenCalledWith(envPath);
-  expect(fs.rmdirSync).toHaveBeenCalled();
-  expect(fs.rmdirSync).toHaveBeenCalledWith(envPath, { recursive: true });
+  expect(fs.rmSync).toHaveBeenCalled();
+  expect(fs.rmSync).toHaveBeenCalledWith(envPath, {
+    recursive: true,
+    force: true
+  });
 });
 
-it('should not call fs.rmdirSync if npcheck-env does not exists', () => {
+it('should not call fs.rmSync if npcheck-env does not exists', () => {
   // mocking necessary modules
-  fs.rmdirSync.mockImplementation(() => {});
+  fs.rmSync.mockImplementation(() => {});
   fs.existsSync.mockImplementation(() => false);
 
   const envPath = path.resolve(process.cwd(), 'npcheck-env');
@@ -55,5 +58,5 @@ it('should not call fs.rmdirSync if npcheck-env does not exists', () => {
 
   expect(fs.existsSync).toHaveBeenCalled();
   expect(fs.existsSync).toHaveBeenCalledWith(envPath);
-  expect(fs.rmdirSync).toHaveBeenCalledTimes(0);
+  expect(fs.rmSync).toHaveBeenCalledTimes(0);
 });
