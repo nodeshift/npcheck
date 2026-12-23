@@ -1,8 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { promisify, styleText } = require('node:util');
+const { styleText } = require('node:util');
 const clear = require('clear');
-const figlet = require('figlet');
 
 const deprecationPlugin = require('./plugins/deprecation');
 const archivePlugin = require('./plugins/archive');
@@ -21,16 +20,17 @@ const { merge, createError } = require('./lib/result');
 const { createErrorLog } = require('./lib/format');
 const { createEnvDirectory, cleanEnvDirectory } = require('./lib/npcheck-env');
 
-const figletPromise = promisify(figlet);
+/* eslint-disable no-multi-spaces */
+const asciiText = String.raw`  _   _ ____   ____ _               _       ____ _     ___
+ | \ | |  _ \ / ___| |__   ___  ___| | __  / ___| |   |_ _|
+ |  \| | |_) | |   | '_ \ / _ \/ __| |/ / | |   | |    | |
+ | |\  |  __/| |___| | | |  __/ (__|   <  | |___| |___ | |
+ |_| \_|_|    \____|_| |_|\___|\___|_|\_\  \____|_____|___|`;
+/* eslint-enable no-multi-spaces */
 
 module.exports = {
   run: async (options) => {
     clear();
-
-    const asciiText = await figletPromise('NPCheck CLI', {
-      font: 'Standard',
-      width: 80
-    });
     console.log(asciiText);
 
     let config;
