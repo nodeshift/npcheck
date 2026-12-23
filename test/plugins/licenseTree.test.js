@@ -52,6 +52,29 @@ it('should return an empty list when the dep-tree has acceptable licenses', asyn
   expect(success).toHaveBeenCalledTimes(2);
 });
 
+it('should skip the dependency license check when the module is listed in licenses.skip', async () => {
+  const testEnv = {
+    pkg: {
+      name: 'test'
+    },
+    config: {
+      licenses: {
+        allow: ['MIT'],
+        rules: {},
+        skip: ['test']
+      }
+    }
+  };
+
+  const result = await licenseTreePlugin(testEnv.pkg, testEnv.config);
+
+  expect(result).toEqual([]);
+  expect(licenseChecker.init).not.toHaveBeenCalled();
+  expect(success).not.toHaveBeenCalled();
+  expect(warning).not.toHaveBeenCalled();
+  expect(failure).not.toHaveBeenCalled();
+});
+
 it('should return a list of errors when deps have non-acceptable licenses', async () => {
   // mock licenseChecker's functionality
   licenseChecker.init.mockImplementation((_, cb) => {

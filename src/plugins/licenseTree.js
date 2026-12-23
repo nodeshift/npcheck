@@ -10,6 +10,11 @@ const { stringBuilder, success, warning, failure } = require('../lib/format');
 const checkerAsync = util.promisify(checker.init);
 
 const licenseTreePlugin = async (pkg, config) => {
+  // Skip this module if it was specified in the config.licenses.skip list.
+  if (config?.licenses?.skip?.includes(pkg.name)) {
+    return [];
+  }
+
   const envFolderPath = path.resolve(process.cwd(), 'npcheck-env');
   // Run license checker on npcheck-env directory
   const depLicenses = await checkerAsync({ start: envFolderPath });
