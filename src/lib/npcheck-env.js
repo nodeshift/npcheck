@@ -1,6 +1,6 @@
-const path = require('path');
-const fs = require('fs');
-const { execSync } = require('child_process');
+const path = require('node:path');
+const fs = require('node:fs');
+const { execSync } = require('node:child_process');
 const { buildInstallCommand } = require('./npm');
 
 const createEnvDirectory = (pkg) => {
@@ -19,7 +19,7 @@ const createEnvDirectory = (pkg) => {
 const cleanEnvDirectory = () => {
   const envDirectory = path.resolve(process.cwd(), 'npcheck-env');
   if (fs.existsSync(envDirectory)) {
-    fs.rmdirSync(envDirectory, { recursive: true });
+    fs.rmSync(envDirectory, { recursive: true, force: true });
   }
 };
 

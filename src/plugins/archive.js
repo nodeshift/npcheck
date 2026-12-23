@@ -20,7 +20,7 @@ const archivePlugin = async (pkg, _, options) => {
 
   const repo = await fetchGithub(`/repos/${githubTarget}`, options.githubToken);
 
-  if (repo.deprecated) {
+  if (repo.archived) {
     failure(output.get());
     return createError(
       `The repository of the "${pkg.name}" module seems to be archived. (https://www.github.com/${githubTarget})`

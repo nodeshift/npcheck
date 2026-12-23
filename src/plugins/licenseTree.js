@@ -1,15 +1,19 @@
-const path = require('path');
-const util = require('util');
-const chalk = require('chalk');
+const path = require('node:path');
+const { promisify, styleText } = require('node:util');
 const checker = require('license-checker');
 
 const { createError, createWarning } = require('../lib/result');
 const { matchLicenses } = require('../lib/regex');
 const { stringBuilder, success, warning, failure } = require('../lib/format');
 
-const checkerAsync = util.promisify(checker.init);
+const checkerAsync = promisify(checker.init);
 
 const licenseTreePlugin = async (pkg, config) => {
+  // Skip this module if it was specified in the config.licenses.skip list.
+  if (config?.licenses?.skip?.includes(pkg.name)) {
+    return [];
+  }
+
   const envFolderPath = path.resolve(process.cwd(), 'npcheck-env');
   // Run license checker on npcheck-env directory
   const depLicenses = await checkerAsync({ start: envFolderPath });
@@ -24,7 +28,7 @@ const licenseTreePlugin = async (pkg, config) => {
   for (const [key, value] of dependencies) {
     // Creating license list
     const output = stringBuilder(
-      `Checking license of ${chalk.cyan(key)}`
+      `Checking license of ${styleText('cyan', key)}`
     ).withPadding(75);
 
     const licenses = config.licenses?.allow || [];

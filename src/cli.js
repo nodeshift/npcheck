@@ -1,9 +1,7 @@
-const fs = require('fs');
-const path = require('path');
-const util = require('util');
+const fs = require('node:fs');
+const path = require('node:path');
+const { styleText } = require('node:util');
 const clear = require('clear');
-const figlet = require('figlet');
-const chalk = require('chalk');
 
 const deprecationPlugin = require('./plugins/deprecation');
 const archivePlugin = require('./plugins/archive');
@@ -22,16 +20,17 @@ const { merge, createError } = require('./lib/result');
 const { createErrorLog } = require('./lib/format');
 const { createEnvDirectory, cleanEnvDirectory } = require('./lib/npcheck-env');
 
-const figletPromise = util.promisify(figlet);
+/* eslint-disable no-multi-spaces */
+const asciiText = String.raw`  _   _ ____   ____ _               _       ____ _     ___
+ | \ | |  _ \ / ___| |__   ___  ___| | __  / ___| |   |_ _|
+ |  \| | |_) | |   | '_ \ / _ \/ __| |/ / | |   | |    | |
+ | |\  |  __/| |___| | | |  __/ (__|   <  | |___| |___ | |
+ |_| \_|_|    \____|_| |_|\___|\___|_|\_\  \____|_____|___|`;
+/* eslint-enable no-multi-spaces */
 
 module.exports = {
   run: async (options) => {
     clear();
-
-    const asciiText = await figletPromise('NPCheck CLI', {
-      font: 'Standard',
-      width: 80
-    });
     console.log(asciiText);
 
     let config;
@@ -41,7 +40,7 @@ module.exports = {
       const configRaw = fs.readFileSync(configPath, { encoding: 'utf-8' });
       config = JSON.parse(configRaw);
     } catch (err) {
-      console.log(chalk.red.bold(`Couldn't load configuration file: ${err}`));
+      console.log(styleText(['red', 'bold'], `Couldn't load configuration file: ${err}`));
       process.exit(1);
     }
 
@@ -63,28 +62,29 @@ module.exports = {
 
     for (const pkg of config.modules) {
       // just some info output
-      const pkgNamePretty = chalk.cyan.bold(pkg.name);
-      console.log(chalk.bold(`\nRunning checks on ${pkgNamePretty}`));
+      const pkgNamePretty = styleText(['cyan', 'bold'], pkg.name);
+      console.log(`\n${styleText('bold', 'Running checks on')} ${pkgNamePretty}`);
 
       const pkgInfo = getInfoFromNPM(pkg.name);
 
       // create the env directory for this package
-      console.log(chalk.gray('\nDownloading module dependencies...'));
+      console.log(styleText('gray', '\nDownloading module dependencies...'));
 
       try {
         createEnvDirectory(pkg);
         console.log(
-          chalk.magenta(
+          styleText(
+            'magenta',
             `\n${pkgInfo.name}@${pkgInfo.version} has been installed.`
           )
         );
       } catch (err) {
         // when a module can't be installed using NPM log the output to `npcheck-errors.log`
-        console.log(chalk.red.bold(`\nFailed to install ${pkgInfo.name}...`));
+        console.log(styleText(['red', 'bold'], `\nFailed to install ${pkgInfo.name}...`));
         createErrorLog(err.message);
 
         // update the results array
-        const logs = chalk.italic('npcheck-errors.log');
+        const logs = styleText('italic', 'npcheck-errors.log');
         results = merge(
           results,
           createError(
@@ -113,13 +113,13 @@ module.exports = {
       ? results.map(({ type, ...rest }) => ({ type: 'warning', ...rest }))
       : results;
 
-    console.log(chalk.white.bold('\nNPCheck Report'));
+    console.log(styleText(['white', 'bold'], '\nNPCheck Report'));
 
     results.forEach((log, index) => {
       if (log.type === 'error') {
-        console.log(chalk.red(`(${index + 1}): ${log.reason}`, '- ERROR'));
+        console.log(styleText('red', `(${index + 1}): ${log.reason} - ERROR`));
       } else {
-        console.log(chalk.yellow(`(${index + 1}): ${log.reason}`));
+        console.log(styleText('yellow', `(${index + 1}): ${log.reason}`));
       }
     });
 
@@ -127,7 +127,8 @@ module.exports = {
     const warnings = results.filter((log) => log.type === 'warning');
 
     console.log(
-      chalk.red.bold(
+      styleText(
+        ['red', 'bold'],
         `\nproblems: ${results.length} (errors: ${errors.length} - warnings: ${warnings.length})\n`
       )
     );

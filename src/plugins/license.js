@@ -3,6 +3,11 @@ const { createError, createWarning } = require('../lib/result');
 const { matchLicenses } = require('../lib/regex');
 
 const licensePlugin = async (pkg, config) => {
+  // Skip this module if it was specified in the config.licenses.skip list.
+  if (config?.licenses?.skip?.includes(pkg.name)) {
+    return null;
+  }
+
   // Licenses that we'll consider passing
   const licenses = config.licenses?.allow || [];
   const licensesLocal = config.licenses?.rules[pkg.name]?.allow || [];

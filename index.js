@@ -1,7 +1,7 @@
 #! /usr/bin/env node
 
+const { styleText } = require('node:util');
 const yargs = require('yargs');
-const chalk = require('chalk');
 const cli = require('./src/cli');
 const { cleanEnvDirectory } = require('./src/lib/npcheck-env');
 
@@ -28,12 +28,12 @@ cli.run(options);
 
 // output error stack trace on uncaughtException and unhandledRejection
 process.on('uncaughtException', (err) => {
-  console.log(chalk.red.bold(err.stack));
+  console.log(styleText(['red', 'bold'], err.stack));
   process.exit(1);
 });
 
 process.on('unhandledRejection', (err) => {
-  console.log(chalk.red.bold(err.stack));
+  console.log(styleText(['red', 'bold'], err.stack));
   process.exit(1);
 });
 

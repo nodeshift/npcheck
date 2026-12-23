@@ -1,5 +1,4 @@
-const { differenceInDays, min } = require('date-fns');
-
+const { differenceInDays } = require('../lib/date');
 const { post } = require('../lib/network');
 const { getAuditInfo } = require('../lib/npm');
 const { stringBuilder, success, failure, warning } = require('../lib/format');
@@ -126,7 +125,9 @@ const auditPlugin = async (pkg, config, options) => {
     const now = new Date();
     // In some cases, e.g. https://registry.npmjs.org/-/npm/v1/security/advisories/1002643
     // the updated date is earlier than created. Pick the earlier one.
-    const publishDate = min([new Date(v.created), new Date(v.updated)]);
+    const created = new Date(v.created);
+    const updated = new Date(v.updated);
+    const publishDate = created < updated ? created : updated;
     return (
       (v.severity === 'high' || v.severity === 'critical') &&
       differenceInDays(now, publishDate) > ONE_MONTH &&
@@ -151,7 +152,9 @@ const auditPlugin = async (pkg, config, options) => {
     const now = new Date();
     // In some cases, e.g. https://registry.npmjs.org/-/npm/v1/security/advisories/1002643
     // the updated date is earlier than created. Pick the earlier one.
-    const publishDate = min([new Date(v.created), new Date(v.updated)]);
+    const created = new Date(v.created);
+    const updated = new Date(v.updated);
+    const publishDate = created < updated ? created : updated;
     return (
       v.severity === 'moderate' &&
       differenceInDays(now, publishDate) > ONE_MONTH * 4 &&

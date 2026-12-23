@@ -50,6 +50,7 @@ it('should return a warning when release is more than six months old', async () 
 
   const result = await maintenancePlugin(pkg, null, {});
   expect(result.type).toBe('warning');
+  expect(result.reason).toMatch(/was \d+ years ago$/);
   expect(warning).toHaveBeenCalled();
 });
 

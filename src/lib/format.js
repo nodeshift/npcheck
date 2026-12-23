@@ -1,6 +1,6 @@
-const fs = require('fs');
-const path = require('path');
-const chalk = require('chalk');
+const fs = require('node:fs');
+const path = require('node:path');
+const { styleText } = require('node:util');
 
 const stringBuilder = (text) => ({
   withPadding: (length) => stringBuilder(text.padEnd(length, ' ')),
@@ -8,20 +8,23 @@ const stringBuilder = (text) => ({
 });
 
 const success = (text, label = 'PASS') => {
-  console.log(`${text}${chalk.white.bgGreen.bold(` ${label} `)}`);
+  const badge = styleText(['white', 'bgGreen', 'bold'], ` ${label} `);
+  console.log(`${text}${badge}`);
 };
 
 const failure = (text, label = 'FAIL') => {
-  console.log(`${text}${chalk.white.bgRed.bold(` ${label} `)}`);
+  const badge = styleText(['white', 'bgRed', 'bold'], ` ${label} `);
+  console.log(`${text}${badge}`);
 };
 
 const warning = (text, label = 'WARN') => {
-  console.log(`${text}${chalk.black.bgYellow.bold(` ${label} `)}`);
+  const badge = styleText(['black', 'bgYellow', 'bold'], ` ${label} `);
+  console.log(`${text}${badge}`);
 };
 
 const printStatuses = (statuses) => {
   statuses.forEach((status) => {
-    console.log(`\n${chalk.yellow(status.context)}`);
+    console.log(`\n${styleText('yellow', status.context)}`);
     console.log(status.description);
     console.log(status.target_url);
   });

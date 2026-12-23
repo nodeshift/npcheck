@@ -1,6 +1,6 @@
 /* eslint-env jest */
 
-const fs = require('fs');
+const fs = require('node:fs');
 const format = require('../../src/lib/format');
 
 jest.mock('fs');
