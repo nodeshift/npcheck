@@ -1,5 +1,5 @@
 const R = require('ramda');
-const { differenceInDays, formatDistanceToNow } = require('date-fns');
+const { differenceInDays, formatDistanceToNow } = require('../lib/date');
 const { createWarning } = require('../lib/result');
 const { stringBuilder, success, warning } = require('../lib/format');
 
@@ -30,7 +30,7 @@ const maintenancePlugin = async (pkg, _, options) => {
   if (difference > SIX_MONTHS) {
     warning(output.get());
     const distance = formatDistanceToNow(releaseDate);
-    const reason = `The latest release of "${pkg.name}" was ${distance} ago`;
+    const reason = `The latest release of "${pkg.name}" was ${distance}`;
     return createWarning(reason);
   }
 
