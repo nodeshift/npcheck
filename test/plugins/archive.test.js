@@ -20,7 +20,7 @@ it('should return null if the package is not archived', async () => {
   // mocking http request to GitHub
   network.fetchGithub.mockImplementation(() => {
     return Promise.resolve({
-      deprecated: false
+      archived: false
     });
   });
 
@@ -41,7 +41,7 @@ it('should log success message when module is not archived', async () => {
   // mocking http request to GitHub
   network.fetchGithub.mockImplementation(() => {
     return Promise.resolve({
-      deprecated: false
+      archived: false
     });
   });
 
@@ -60,7 +60,7 @@ it('should return error result if the package is archived', async () => {
   // mocking http request to GitHub
   network.fetchGithub.mockImplementation(() => {
     return Promise.resolve({
-      deprecated: true
+      archived: true
     });
   });
 
@@ -82,7 +82,7 @@ it('should log failure message when module is archived', async () => {
   // mocking http request to GitHub
   network.fetchGithub.mockImplementation(() => {
     return Promise.resolve({
-      deprecated: true
+      archived: true
     });
   });
 
