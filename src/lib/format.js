@@ -8,15 +8,18 @@ const stringBuilder = (text) => ({
 });
 
 const success = (text, label = 'PASS') => {
-  console.log(`${text}${chalk.white.bgGreen.bold(` ${label} `)}`);
+  const badge = chalk.white.bgGreen.bold(` ${label} `);
+  console.log(`${text}${badge}`);
 };
 
 const failure = (text, label = 'FAIL') => {
-  console.log(`${text}${chalk.white.bgRed.bold(` ${label} `)}`);
+  const badge = chalk.white.bgRed.bold(` ${label} `);
+  console.log(`${text}${badge}`);
 };
 
 const warning = (text, label = 'WARN') => {
-  console.log(`${text}${chalk.black.bgYellow.bold(` ${label} `)}`);
+  const badge = chalk.black.bgYellow.bold(` ${label} `);
+  console.log(`${text}${badge}`);
 };
 
 const printStatuses = (statuses) => {
